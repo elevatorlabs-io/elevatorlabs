@@ -1,6 +1,6 @@
 # Servidor estático del sitio (static-web-server 2.44.1). El HTML se revalida siempre y los archivos con hash en el nombre se guardan un año.
 # URLs limpias: el build deja `ruta.html` y sws lo sirve en `/ruta` con 200, sin redirección. Las .html antiguas redirigen con 301.
-# Los hashes de script-src son los de los scripts en línea (tema, cargador y reproducción de eventos de Angular); scripts/prerender-finalize.mjs falla si cambian.
+# Los hashes de script-src son los de los scripts en línea (tema, clase js y reproducción de eventos de Angular); scripts/prerender-finalize.mjs falla si cambian.
 [general]
 root = "/srv/web"
 page404 = "/srv/web/404.html"
@@ -8,6 +8,17 @@ log-level = "warn"
 redirect-trailing-slash = true
 
 [advanced]
+
+# Barra final: /ruta/ y /a/ruta/ redirigen con 301 a la URL sin barra (evita contenido duplicado).
+[[advanced.redirects]]
+source = "/{*}/{*}/"
+destination = "/$1/$2"
+kind = 301
+
+[[advanced.redirects]]
+source = "/{*}/"
+destination = "/$1"
+kind = 301
 
 [[advanced.redirects]]
 source = "/index.html"
@@ -73,7 +84,7 @@ kind = 301
 source = "/**"
 [advanced.headers.headers]
 Cache-Control = "no-cache, must-revalidate"
-Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q=' 'sha256-gYodDYsr/4FG30ErLqG1ZZ1zN0BWC1uIMe0KWpx47l8=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-8sGKvDKC8crv9OBcqEMvqrNDWlm1/80h7NJpJzqOnLI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+Content-Security-Policy = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q=' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-8sGKvDKC8crv9OBcqEMvqrNDWlm1/80h7NJpJzqOnLI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co https://cloudflareinsights.com; form-action 'self' https://formsubmit.co; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
 Strict-Transport-Security = "max-age=31536000; includeSubDomains"
 X-Content-Type-Options = "nosniff"
 X-Frame-Options = "DENY"

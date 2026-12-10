@@ -56,6 +56,8 @@ for (const [route, m] of Object.entries(PAGE_META)) {
   const canonical = route === '/' ? `${SITE}/` : `${SITE}${route}`;
   if (!html.includes(`<link rel="canonical" href="${canonical}">`)) fail(`Canonical incorrecta o ausente en ${route}`);
   if (!html.includes('<title>')) fail(`Sin <title> en ${route}`);
+  // Sin <base href="/"> los scripts relativos (main-*.js) dan 404 en rutas anidadas como /servicios/*.
+  if (!/<base href="\/"\s*\/?>/.test(html)) fail(`Falta <base href="/"> en ${route}`);
   if (html.includes('app-not-found')) fail(`${route} se prerenderizó como página 404 (revisa el orden de app.routes.ts)`);
   if (/terms-of-service|privacy-policy/.test(route)) {
     const words = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
