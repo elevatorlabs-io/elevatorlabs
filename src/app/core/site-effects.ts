@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
 /**
- * Interacciones del sitio (solo navegador): tema, cabecera, menú, cargador, aparición al hacer scroll, parallax, formulario y FAQ.
+ * Interacciones del sitio (solo navegador): tema, cabecera, menú, aparición al hacer scroll, parallax, formulario y FAQ.
  * `initShell` enlaza lo que vive en la cabecera y el pie (una vez); `initPage` lo de cada página y se repite al navegar.
  * El tema inicial lo aplica un script en línea del <head> para evitar parpadeos.
  */
@@ -84,21 +84,6 @@ export class SiteEffects {
       toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')), { signal });
       menu.addEventListener('click', (e) => (e.target as Element).closest('a') && setOpen(false), { signal });
       addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false), { signal });
-    }
-
-    // Cargador: al abrirse las puertas, el logo grande vuela a su sitio en la cabecera
-    const bootLogo = document.querySelector<HTMLElement>('.boot-logo');
-    const brand = document.querySelector('.site-header .brand');
-    if (root.classList.contains('boot-on') && bootLogo && brand) {
-      scrollTo(0, 0); // el navegador puede restaurar el scroll anterior: el cargador empieza siempre arriba
-      setTimeout(() => {
-        const from = bootLogo.getBoundingClientRect();
-        const to = brand.getBoundingClientRect();
-        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-        bootLogo.style.transition = 'transform 0.95s cubic-bezier(0.65, 0, 0.25, 1)';
-        bootLogo.style.transform = `translate(${dx}px, ${dy}px) scale(${to.height / from.height})`;
-      }, Math.max(0, 1700 - performance.now()));
     }
 
     // Año del pie
