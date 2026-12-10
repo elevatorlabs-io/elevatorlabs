@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.angular
+node_modules
+dist
+graphify-out
+raw
+*.md
+.env*

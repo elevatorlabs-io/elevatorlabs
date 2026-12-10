@@ -1,0 +1,7 @@
+# Producción: el workflow de despliegue escribe el .env junto a este archivo y ejecuta `docker compose up -d --wait`.
+services:
+  landing:
+    image: ${REGISTRY:-ghcr.io/elevatorlabs-io}/elevatorlabs_landing:${IMAGE_TAG:-latest}
+    container_name: elevatorlabs-landing
+    restart: unless-stopped
+    ports: ['${LANDING_BIND:-0.0.0.0}:8083:80'] # el proxy (NPM) apunta a este puerto
