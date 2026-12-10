@@ -1,0 +1,110 @@
+# Servidor estático del sitio (static-web-server 2.44.1). El HTML se revalida siempre y los archivos con hash en el nombre se guardan un año.
+# URLs limpias: el build deja `ruta.html` y sws lo sirve en `/ruta` con 200, sin redirección. Las .html antiguas redirigen con 301.
+# Los hashes de script-src son los de los scripts en línea (tema, cargador y reproducción de eventos de Angular); scripts/prerender-finalize.mjs falla si cambian.
+[general]
+root = "/srv/web"
+page404 = "/srv/web/404.html"
+log-level = "warn"
+redirect-trailing-slash = true
+
+[advanced]
+
+[[advanced.redirects]]
+source = "/index.html"
+destination = "/"
+kind = 301
+
+[[advanced.redirects]]
+source = "/servicios/mejora-de-procesos.html"
+destination = "/servicios/mejora-de-procesos"
+kind = 301
+
+[[advanced.redirects]]
+source = "/servicios/integraciones-e-inteligencia-artificial.html"
+destination = "/servicios/integraciones-e-inteligencia-artificial"
+kind = 301
+
+[[advanced.redirects]]
+source = "/servicios/desarrollo-de-software-a-medida.html"
+destination = "/servicios/desarrollo-de-software-a-medida"
+kind = 301
+
+[[advanced.redirects]]
+source = "/servicios/desarrollo-de-aplicaciones-moviles.html"
+destination = "/servicios/desarrollo-de-aplicaciones-moviles"
+kind = 301
+
+[[advanced.redirects]]
+source = "/servicios/desarrollo-saas.html"
+destination = "/servicios/desarrollo-saas"
+kind = 301
+
+[[advanced.redirects]]
+source = "/servicios/cloud-devops-y-auditoria.html"
+destination = "/servicios/cloud-devops-y-auditoria"
+kind = 301
+
+[[advanced.redirects]]
+source = "/terms-of-service.html"
+destination = "/terms-of-service"
+kind = 301
+
+[[advanced.redirects]]
+source = "/pulso/privacy-policy.html"
+destination = "/pulso/privacy-policy"
+kind = 301
+
+[[advanced.redirects]]
+source = "/pulso/terms-of-service.html"
+destination = "/pulso/terms-of-service"
+kind = 301
+
+[[advanced.redirects]]
+source = "/talai/privacy-policy.html"
+destination = "/talai/privacy-policy"
+kind = 301
+
+[[advanced.redirects]]
+source = "/talai/terms-of-service.html"
+destination = "/talai/terms-of-service"
+kind = 301
+
+[[advanced.headers]]
+source = "/**"
+[advanced.headers.headers]
+Cache-Control = "no-cache, must-revalidate"
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q=' 'sha256-gYodDYsr/4FG30ErLqG1ZZ1zN0BWC1uIMe0KWpx47l8=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-8sGKvDKC8crv9OBcqEMvqrNDWlm1/80h7NJpJzqOnLI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "DENY"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+Cross-Origin-Resource-Policy = "same-site"
+Cross-Origin-Opener-Policy = "same-origin"
+
+[[advanced.headers]]
+source = "/**/*.{js,css}"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[advanced.headers]]
+source = "/fonts/**"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[advanced.headers]]
+source = "/assets/**"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=2592000"
+
+[[advanced.headers]]
+source = "/bimi/**"
+[advanced.headers.headers]
+Cross-Origin-Resource-Policy = "cross-origin"
+Cache-Control = "public, max-age=86400"
+
+[[advanced.headers]]
+source = "/assets/images/logos/**"
+[advanced.headers.headers]
+Cross-Origin-Resource-Policy = "cross-origin"
+Cache-Control = "public, max-age=2592000"

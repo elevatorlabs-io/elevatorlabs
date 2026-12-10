@@ -4,3 +4,16 @@ desktop.ini
 *.log
 .vscode/
 .idea/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+.env
+.env.*
+npm-debug.log*
+
+# Grafo de graphify (nunca se sube)
+graphify-out/
+raw/
+.claude/skills/graphify/

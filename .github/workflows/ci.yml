@@ -1,0 +1,29 @@
+name: CI
+
+# En pull requests y en cualquier push corre solo; en main lo reutiliza el workflow «Deploy» antes de publicar.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  landing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Dependencias sin vulnerabilidades altas (OWASP A06)
+        run: npm audit --omit=dev --audit-level=high
+      - run: npm run check
+      - run: npm run build
