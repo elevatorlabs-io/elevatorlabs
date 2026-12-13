@@ -504,14 +504,47 @@ a.row:hover .row-arrow { color: var(--accent-ink); transform: translateX(4px); }
 .pledges .ui-ok { font-size: 15px; }
 @media (max-width: 620px) { .pledges { grid-template-columns: 1fr; } }
 
-/* Productos propios (Pulso) */
-.product { border-top: 1px solid var(--line-strong); padding-top: 2rem; }
-.product-shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg-soft); }
-.product-shot img { width: 100%; height: auto; }
-.product-body { margin-top: 2rem; }
-.product-for { font-size: 0.82rem; color: var(--muted); }
-.product-body h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin: 0.6rem 0 0.9rem; }
-.product-body > p { color: var(--muted); max-width: 40rem; }
+/* Productos propios: panel de Pulso con su identidad (azul marino, azul y cian) en ambos temas */
+.section-top .section-lead .link-arrow { margin-top: 1.25rem; }
+.pulso {
+  --p-navy: #00153c; --p-blue: #0160fb; --p-cyan: #04befd;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center;
+  padding: clamp(2rem, 5vw, 4rem); border-radius: 24px; color: #eef3ff; color-scheme: dark;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(4, 190, 253, 0.28), transparent 60%),
+    radial-gradient(70% 90% at 0% 100%, rgba(1, 96, 251, 0.35), transparent 60%),
+    linear-gradient(140deg, #021f5d 0%, var(--p-navy) 55%, #000c24 100%);
+  border: 1px solid rgba(138, 182, 255, 0.18);
+  box-shadow: 0 40px 80px -40px rgba(1, 40, 120, 0.6);
+}
+.pulso::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.35; background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to right, #000, transparent 70%); }
+.pulso-logo { display: block; height: 48px; width: auto; }
+.pulso-kicker { margin-top: 1.75rem; font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-cyan); }
+.pulso h3 { margin: 0.6rem 0 1rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.12; color: #fff; }
+.pulso-text { color: #b8c6e6; max-width: 30rem; }
+.pulso-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin: 2rem 0; }
+.pulso-feats li { display: flex; gap: 0.75rem; align-items: flex-start; }
+.pulso-feats h4 { margin: 0; font: 600 0.95rem/1.3 var(--font-display); color: #fff; }
+.pulso-feats p { margin-top: 0.2rem; font-size: 0.86rem; color: #9fb0d6; }
+.pulso-ck { flex-shrink: 0; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px; color: #fff; background: linear-gradient(135deg, var(--p-blue), var(--p-cyan)); }
+.pulso-ck svg { width: 14px; height: 14px; }
+.pulso-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.pulso-btn { background: var(--p-blue); color: #fff; box-shadow: 0 10px 28px -10px rgba(1, 96, 251, 0.8); }
+.pulso-btn:hover { background: #1f6ff5; }
+.pulso-note { font-size: 0.85rem; color: #9fb0d6; }
+.pulso-media { position: relative; padding: 0 0 2.5rem 2.5rem; }
+.pulso-window { overflow: hidden; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14); background: #0a0a0c; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), 0 0 0 6px rgba(255, 255, 255, 0.03); }
+.pulso-bar { display: flex; align-items: center; gap: 6px; padding: 0.6rem 0.85rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #141417; }
+.pulso-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.pulso-bar span { margin-left: 0.6rem; font: 500 0.72rem var(--font-mono); color: #8a8a96; }
+.pulso-window img, .pulso-phone img { display: block; width: 100%; height: auto; }
+.pulso-phone { position: absolute; left: 0; bottom: 0; width: 24%; min-width: 92px; overflow: hidden; border-radius: 18px; border: 4px solid #1d1d21; background: #0a0a0c; box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75); }
+@media (max-width: 980px) {
+  .pulso { grid-template-columns: 1fr; }
+  .pulso-media { order: -1; }
+}
+@media (max-width: 520px) { .pulso-feats { grid-template-columns: 1fr; } .pulso-media { padding: 0 0 1.75rem 1.5rem; } }
 /* En la barra de escritorio, «Productos» solo cabe desde 1200 px; en pantallas menores queda en el menú móvil y el pie. */
 @media (max-width: 1199px) { .nav .nav-wide { display: none; } }
 .section-lead a { color: var(--text); border-bottom: 1px solid var(--line-strong); }
