@@ -185,7 +185,8 @@ button { font: inherit; color: inherit; }
   .mobile-menu.is-open > :nth-child(3) { transition-delay: 0.14s; }
   .mobile-menu.is-open > :nth-child(4) { transition-delay: 0.18s; }
   .mobile-menu.is-open > :nth-child(5) { transition-delay: 0.22s; }
-  .mobile-menu.is-open > :nth-child(6) { transition-delay: 0.28s; }
+  .mobile-menu.is-open > :nth-child(6) { transition-delay: 0.26s; }
+  .mobile-menu.is-open > :nth-child(7) { transition-delay: 0.32s; }
 }
 
 /* ---------- Portada ---------- */
@@ -502,6 +503,19 @@ a.row:hover .row-arrow { color: var(--accent-ink); transform: translateX(4px); }
 .pledges p { color: var(--muted); font-size: 0.94rem; }
 .pledges .ui-ok { font-size: 15px; }
 @media (max-width: 620px) { .pledges { grid-template-columns: 1fr; } }
+
+/* Productos propios (Pulso) */
+.product { border-top: 1px solid var(--line-strong); padding-top: 2rem; }
+.product-shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg-soft); }
+.product-shot img { width: 100%; height: auto; }
+.product-body { margin-top: 2rem; }
+.product-for { font-size: 0.82rem; color: var(--muted); }
+.product-body h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin: 0.6rem 0 0.9rem; }
+.product-body > p { color: var(--muted); max-width: 40rem; }
+/* En la barra de escritorio, «Productos» solo cabe desde 1200 px; en pantallas menores queda en el menú móvil y el pie. */
+@media (max-width: 1199px) { .nav .nav-wide { display: none; } }
+.section-lead a { color: var(--text); border-bottom: 1px solid var(--line-strong); }
+.section-lead a:hover { color: var(--accent-ink); border-color: currentColor; }
 
 /* ---------- Transición al cambiar de tema ---------- */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
