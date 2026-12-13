@@ -2,7 +2,7 @@
 //  1. URLs limpias: `ruta/index.html` pasa a `ruta.html` (static-web-server lo sirve en `/ruta` con 200, sin redirección ni barra final).
 //  2. `404/index.html` pasa a `404.html` (page404 de sws.toml).
 //  3. Inserta el CSS en línea en cada HTML y borra la hoja suelta (sin petición que bloquee el primer pintado).
-//  4. Genera sitemap.xml con URLs limpias desde PAGE_META y falla si hay títulos o descripciones repetidos.
+//  4. Genera sitemap.xml con URLs limpias desde PAGE_META, falla si hay títulos o descripciones repetidos y comprueba los enlaces de llms.txt.
 //  5. Calcula el hash sha256 de cada script en línea y exige que figure en el script-src de sws.toml.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -71,6 +71,14 @@ const urls = Object.entries(PAGE_META)
   .map(([route, m]) => `  <url>\n    <loc>${route === '/' ? `${SITE}/` : `${SITE}${route}`}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${m.priority}</priority>\n  </url>`)
   .join('\n');
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+
+// llms.txt: cada enlace al sitio debe ser una ruta que existe en PAGE_META (si se renombra una página, el build lo avisa).
+const llms = join(OUT, 'llms.txt');
+if (!existsSync(llms)) fail('Falta llms.txt en public/');
+for (const [, path] of readFileSync(llms, 'utf8').matchAll(/https:\/\/elevatorlabs\.io(\/[^\s)]*)/g)) {
+  const route = path.replace(/\/+$/, '') || '/';
+  if (!(route in PAGE_META)) fail(`llms.txt enlaza ${route}, que no está en PAGE_META`);
+}
 
 // 5. Hashes de scripts en línea frente al CSP de sws.toml
 const sws = readFileSync('sws.toml', 'utf8');

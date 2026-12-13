@@ -1,0 +1,32 @@
+# Elevator Labs
+
+> Empresa de tecnología en Medellín, Colombia, que impulsa la eficiencia operativa de las empresas: mejora y automatización de procesos, software a medida, aplicaciones web y móviles, plataformas SaaS, integraciones e inteligencia artificial. Trabaja con empresas de Colombia y Latinoamérica, y de forma remota con Estados Unidos y España, en español o inglés.
+
+Empezamos por el proceso, no por el código: a veces basta con ordenar un flujo; otras conviene automatizar, integrar sistemas o desarrollar software a medida. El diagnóstico inicial no tiene costo y la propuesta, con alcance, indicadores, tiempos y precio, llega en 48 horas.
+
+## Servicios
+
+- [Mejora de procesos](https://elevatorlabs.io/servicios/mejora-de-procesos): diagnóstico de la operación, indicadores de partida, rediseño del proceso, implementación con tecnología y mejora continua.
+- [Integraciones e inteligencia artificial](https://elevatorlabs.io/servicios/integraciones-e-inteligencia-artificial): integraciones y flujos con IA que eliminan la doble digitación.
+- [Software a medida](https://elevatorlabs.io/servicios/desarrollo-de-software-a-medida): aplicaciones web empresariales, ERP, CRM e inventarios, portales de clientes y proveedores, modernización de sistemas heredados y APIs.
+- [Aplicaciones móviles](https://elevatorlabs.io/servicios/desarrollo-de-aplicaciones-moviles): apps para iOS y Android con Flutter o React Native, backend, panel de administración y publicación en las tiendas.
+- [Plataformas SaaS](https://elevatorlabs.io/servicios/desarrollo-saas): SaaS de punta a punta, con arquitectura multiempresa, suscripciones y pagos, roles y panel de administración.
+- [Cloud, DevOps y auditoría](https://elevatorlabs.io/servicios/cloud-devops-y-auditoria): infraestructura segura, despliegue continuo, monitoreo y auditoría de software.
+
+## Tiempos habituales
+
+- Diagnóstico de procesos: de 1 a 3 semanas.
+- Primera automatización: de 3 a 6 semanas.
+- Software a medida: de 6 a 12 semanas.
+
+## Productos propios
+
+- [Pulso](https://pulso.elevatorlabs.io/): presentaciones interactivas en vivo. El grupo responde desde el celular con un código, sin instalar nada ni crear cuenta. Admite PDF, PowerPoint o enlaces de Canva y Gamma, con preguntas, ruleta y ranking. Pensado para formadores, bootcamps y empresas. Elevator Labs lo desarrolla y lo opera.
+
+## Contacto
+
+- Web: https://elevatorlabs.io/
+- Correo: info@elevatorlabs.io
+- Teléfono y WhatsApp: +57 301 717 5823
+- Ubicación: Medellín, Antioquia, Colombia
+- LinkedIn: https://www.linkedin.com/company/elevator-labs-io
