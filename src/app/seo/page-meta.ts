@@ -1586,5 +1586,21 @@ export const PAGE_META: Readonly<Record<string, PageMeta>> = {
     "priority": "0.2",
     "themeColor": "#080f1e",
     "jsonLd": null
+  },
+  "/enjambre/privacy-policy": {
+    "title": "Política de tratamiento de datos de Enjambre · Elevator Labs",
+    "description": "Cómo trata Elevator Labs los datos personales en Enjambre, su app de escritorio para coordinar agentes de programación.",
+    "ogAlt": "Política de tratamiento de datos de Enjambre · Elevator Labs",
+    "priority": "0.2",
+    "themeColor": "#080f1e",
+    "jsonLd": null
+  },
+  "/enjambre/terms-of-service": {
+    "title": "Términos de servicio de Enjambre · Elevator Labs",
+    "description": "Condiciones particulares que regulan la licencia y el uso de Enjambre, la app de escritorio gratuita en beta de Elevator Labs.",
+    "ogAlt": "Términos de servicio de Enjambre · Elevator Labs",
+    "priority": "0.2",
+    "themeColor": "#080f1e",
+    "jsonLd": null
   }
 };

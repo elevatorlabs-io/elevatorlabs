@@ -168,28 +168,61 @@
         <a routerLink="/servicios/desarrollo-saas" class="link-arrow">Crea tu propio SaaS con nosotros <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <article class="pulso" data-reveal aria-label="Pulso">
-      <div class="pulso-copy">
-        <img class="pulso-logo" src="/assets/images/productos/pulso-logo-blanco.svg" alt="Pulso" width="164" height="56" loading="lazy" decoding="async" />
-        <p class="pulso-kicker">Presentaciones interactivas en vivo</p>
-        <h3>Sesiones en vivo en las que todo el grupo participa</h3>
-        <p class="pulso-text">Pulso convierte una presentación en una sesión en la que todos responden desde el celular. Para formadores, bootcamps y empresas.</p>
-        <ul class="pulso-feats"><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Sube tu presentación</h4><p>PDF, PowerPoint o un enlace de Canva o Gamma.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Entran con un código</h4><p>Desde el celular, sin instalar nada ni crear cuenta.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Preguntas, ruleta y ranking</h4><p>Puntos por persona y ranking por clan.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Modo anti-IA</h4><p>Sabes qué aprendió de verdad el grupo.</p></div></li></ul>
-        <div class="pulso-ctas">
-          <a href="https://pulso.elevatorlabs.io/" class="btn pulso-btn" target="_blank" rel="noopener">Conoce Pulso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <span class="pulso-note">Sin instalar nada y sin tarjeta</span>
+    <div class="carousel" data-carousel data-reveal role="region" aria-roledescription="carrusel" aria-label="Nuestros productos">
+      <div class="carousel-controls" hidden>
+        <div class="carousel-markers">
+          <button type="button" data-go="0" aria-label="Ver Pulso" aria-current="true">Pulso</button>
+          <button type="button" data-go="1" aria-label="Ver Enjambre">Enjambre</button>
+        </div>
+        <button type="button" class="icon-btn" data-toggle aria-label="Pausar el avance automático"><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button>
+        <button type="button" class="icon-btn" data-step="-1" aria-label="Producto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="icon-btn" data-step="1" aria-label="Producto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="carousel-track">
+      <div class="pulso" role="group" aria-roledescription="diapositiva" aria-label="Pulso, 1 de 2">
+        <div class="pulso-copy">
+          <img class="pulso-logo" src="/assets/images/productos/pulso-logo-blanco.svg" alt="Pulso" width="164" height="56" loading="lazy" decoding="async" />
+          <p class="pulso-kicker">Presentaciones interactivas en vivo</p>
+          <h3>Sesiones en vivo en las que todo el grupo participa</h3>
+          <p class="pulso-text">Pulso convierte una presentación en una sesión en la que todos responden desde el celular. Para formadores, bootcamps y empresas.</p>
+          <ul class="pulso-feats"><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Sube tu presentación</h4><p>PDF, PowerPoint o un enlace de Canva o Gamma.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Entran con un código</h4><p>Desde el celular, sin instalar nada ni crear cuenta.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Preguntas, ruleta y ranking</h4><p>Puntos por persona y ranking por clan.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Modo anti-IA</h4><p>Sabes qué aprendió de verdad el grupo.</p></div></li></ul>
+          <div class="pulso-ctas">
+            <a href="https://pulso.elevatorlabs.io/" class="btn pulso-btn" target="_blank" rel="noopener">Conoce Pulso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="pulso-note">Sin instalar nada y sin tarjeta</span>
+          </div>
+        </div>
+        <div class="pulso-media" aria-hidden="true">
+          <div class="pulso-window">
+            <div class="pulso-bar"><i></i><i></i><i></i><span>pulso.elevatorlabs.io</span></div>
+            <img src="/assets/images/productos/pulso-sesion-dark.webp" srcset="/assets/images/productos/pulso-sesion-dark-sm.webp 800w, /assets/images/productos/pulso-sesion-dark.webp 1600w" sizes="(min-width: 1100px) 680px, 92vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+          </div>
+          <div class="pulso-phone">
+            <img src="/assets/images/productos/pulso-celular-dark.webp" alt="" width="600" height="1299" loading="lazy" decoding="async" />
+          </div>
         </div>
       </div>
-      <div class="pulso-media" aria-hidden="true">
-        <div class="pulso-window">
-          <div class="pulso-bar"><i></i><i></i><i></i><span>pulso.elevatorlabs.io</span></div>
-          <img src="/assets/images/productos/pulso-sesion-dark.webp" srcset="/assets/images/productos/pulso-sesion-dark-sm.webp 800w, /assets/images/productos/pulso-sesion-dark.webp 1600w" sizes="(min-width: 1100px) 680px, 92vw" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+      <div class="pulso enjambre" role="group" aria-roledescription="diapositiva" aria-label="Enjambre, 2 de 2">
+        <div class="pulso-copy">
+          <img class="pulso-logo" src="/assets/images/productos/enjambre-logo-blanco.svg" alt="Enjambre" width="167" height="48" loading="lazy" decoding="async" />
+          <p class="pulso-kicker">Orquestador de agentes de código</p>
+          <h3>Tus agentes de código, trabajando como un equipo</h3>
+          <p class="pulso-text">Enjambre ejecuta Claude Code, Codex, Antigravity y Grok con tus propias cuentas: propone un plan, reparte las tareas y espera tu aprobación.</p>
+          <ul class="pulso-feats"><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Plan antes de empezar</h4><p>Ninguna tarea arranca sin tu aprobación.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Cada tarea aparte</h4><p>En su propio worktree de git.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Un revisor lee el cambio</h4><p>Antes de que decidas.</p></div></li><li><span class="pulso-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h4>Commit y merge separados</h4><p>Dos aprobaciones distintas.</p></div></li></ul>
+          <div class="pulso-ctas">
+            <a href="https://enjambre.elevatorlabs.io/" class="btn pulso-btn" target="_blank" rel="noopener">Conoce Enjambre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="pulso-note">Beta gratuita, pronto para Windows y Linux</span>
+          </div>
         </div>
-        <div class="pulso-phone">
-          <img src="/assets/images/productos/pulso-celular-dark.webp" alt="" width="600" height="1299" loading="lazy" decoding="async" />
+        <div class="pulso-media" aria-hidden="true">
+          <div class="pulso-window">
+            <div class="pulso-bar"><i></i><i></i><i></i><span>enjambre.elevatorlabs.io</span></div>
+            <img src="/assets/images/productos/enjambre-plan-dark.webp" srcset="/assets/images/productos/enjambre-plan-dark-sm.webp 800w, /assets/images/productos/enjambre-plan-dark.webp 1600w" sizes="(min-width: 1100px) 680px, 92vw" alt="" width="1600" height="1054" loading="lazy" decoding="async" />
+          </div>
         </div>
       </div>
-    </article>
+      </div>
+      <p class="carousel-status" role="status"></p>
+    </div>
   </div>
 </section>
 

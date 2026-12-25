@@ -98,6 +98,8 @@ En español, inglés, portugués y francés (prevalece el español), con selecto
 | Política de tratamiento de datos de Pulso | `/pulso/privacy-policy` |
 | Términos de servicio de Talai | `/talai/terms-of-service` |
 | Política de tratamiento de datos de Talai | `/talai/privacy-policy` |
+| Términos de servicio de Enjambre | `/enjambre/terms-of-service` |
+| Política de tratamiento de datos de Enjambre | `/enjambre/privacy-policy` |
 
 - Titular: Elevator Labs como nombre comercial de su titular, con domicilio en Medellín; ley colombiana (Leyes 527 de 1999, 1480 de 2011 y 1581 de 2012). Al constituir la sociedad, actualiza «Identificación del titular» y el «Responsable» de la política de datos.
 - Al cambiar un texto, cámbialo en los cuatro idiomas, conserva los `id` de sección y actualiza «Última actualización». Si el cambio es sustancial, los términos obligan a avisar con 15 días (30 si es un precio).

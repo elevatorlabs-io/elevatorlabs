@@ -22,6 +22,7 @@ Empezamos por el proceso, no por el código: a veces basta con ordenar un flujo;
 ## Productos propios
 
 - [Pulso](https://pulso.elevatorlabs.io/): presentaciones interactivas en vivo. El grupo responde desde el celular con un código, sin instalar nada ni crear cuenta. Admite PDF, PowerPoint o enlaces de Canva y Gamma, con preguntas, ruleta y ranking. Pensado para formadores, bootcamps y empresas. Elevator Labs lo desarrolla y lo opera.
+- [Enjambre](https://enjambre.elevatorlabs.io/): orquestador de agentes de código. Ejecuta Claude Code, Codex, Antigravity y Grok con las cuentas de cada persona: propone un plan, reparte las tareas y espera su aprobación; cada tarea va en su propio worktree de git. Beta gratuita, pronto para Windows y Linux. Elevator Labs lo desarrolla y lo mantiene.
 
 ## Contacto
 

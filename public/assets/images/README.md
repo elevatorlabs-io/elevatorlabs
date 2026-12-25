@@ -11,6 +11,7 @@
 | `og/elevator-labs.png` | Imagen de 1200×630 para Open Graph y Twitter. |
 | `tech/` | Logos de tecnologías (paquete `tech-stack-icons`, licencia MIT). |
 | `pulso/` | Logos de Pulso, usados por sus páginas legales. |
+| `enjambre/` | Logo de Enjambre, usado por sus páginas legales. |
 | `favicon.ico` | Favicon de respaldo. |
 
 Los SVG de logo están optimizados con `svgo` (precisión 1). Los PNG se regeneran con `scripts/og.html` (ver README principal).

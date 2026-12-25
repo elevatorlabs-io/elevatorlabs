@@ -504,13 +504,16 @@ a.row:hover .row-arrow { color: var(--accent-ink); transform: translateX(4px); }
 .pledges .ui-ok { font-size: 15px; }
 @media (max-width: 620px) { .pledges { grid-template-columns: 1fr; } }
 
-/* Productos propios: panel de Pulso con su identidad (azul marino, azul y cian) en ambos temas */
+/* Productos propios: cada tarjeta lleva la identidad de su producto en ambos temas (variables --p-*; por defecto, Pulso) */
 .section-top .section-lead .link-arrow { margin-top: 1.25rem; }
 .pulso {
   --p-navy: #00153c; --p-blue: #0160fb; --p-cyan: #04befd;
+  --p-fg: #eef3ff; --p-title: #fff; --p-text: #b8c6e6; --p-soft: #9fb0d6; --p-kicker: var(--p-cyan);
+  --p-check: linear-gradient(135deg, var(--p-blue), var(--p-cyan));
+  --p-btn-hover: #1f6ff5; --p-glow: rgba(1, 96, 251, 0.8);
   position: relative; overflow: hidden; isolation: isolate;
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center;
-  padding: clamp(2rem, 5vw, 4rem); border-radius: 24px; color: #eef3ff; color-scheme: dark;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; align-content: center;
+  padding: clamp(2rem, 5vw, 4rem); border-radius: 24px; color: var(--p-fg); color-scheme: dark;
   background:
     radial-gradient(60% 80% at 100% 0%, rgba(4, 190, 253, 0.28), transparent 60%),
     radial-gradient(70% 90% at 0% 100%, rgba(1, 96, 251, 0.35), transparent 60%),
@@ -520,19 +523,19 @@ a.row:hover .row-arrow { color: var(--accent-ink); transform: translateX(4px); }
 }
 .pulso::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.35; background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to right, #000, transparent 70%); }
 .pulso-logo { display: block; height: 48px; width: auto; }
-.pulso-kicker { margin-top: 1.75rem; font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-cyan); }
-.pulso h3 { margin: 0.6rem 0 1rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.12; color: #fff; }
-.pulso-text { color: #b8c6e6; max-width: 30rem; }
+.pulso-kicker { margin-top: 1.75rem; font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-kicker); }
+.pulso h3 { margin: 0.6rem 0 1rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.12; color: var(--p-title); }
+.pulso-text { color: var(--p-text); max-width: 30rem; }
 .pulso-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin: 2rem 0; }
 .pulso-feats li { display: flex; gap: 0.75rem; align-items: flex-start; }
-.pulso-feats h4 { margin: 0; font: 600 0.95rem/1.3 var(--font-display); color: #fff; }
-.pulso-feats p { margin-top: 0.2rem; font-size: 0.86rem; color: #9fb0d6; }
-.pulso-ck { flex-shrink: 0; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px; color: #fff; background: linear-gradient(135deg, var(--p-blue), var(--p-cyan)); }
+.pulso-feats h4 { margin: 0; font: 600 0.95rem/1.3 var(--font-display); color: var(--p-title); }
+.pulso-feats p { margin-top: 0.2rem; font-size: 0.86rem; color: var(--p-soft); }
+.pulso-ck { flex-shrink: 0; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 7px; color: #fff; background: var(--p-check); }
 .pulso-ck svg { width: 14px; height: 14px; }
 .pulso-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-.pulso-btn { background: var(--p-blue); color: #fff; box-shadow: 0 10px 28px -10px rgba(1, 96, 251, 0.8); }
-.pulso-btn:hover { background: #1f6ff5; }
-.pulso-note { font-size: 0.85rem; color: #9fb0d6; }
+.pulso-btn { background: var(--p-blue); color: #fff; box-shadow: 0 10px 28px -10px var(--p-glow); }
+.pulso-btn:hover { background: var(--p-btn-hover); }
+.pulso-note { font-size: 0.85rem; color: var(--p-soft); }
 .pulso-media { position: relative; padding: 0 0 2.5rem 2.5rem; }
 .pulso-window { overflow: hidden; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.14); background: #0a0a0c; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), 0 0 0 6px rgba(255, 255, 255, 0.03); }
 .pulso-bar { display: flex; align-items: center; gap: 6px; padding: 0.6rem 0.85rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #141417; }
@@ -545,6 +548,27 @@ a.row:hover .row-arrow { color: var(--accent-ink); transform: translateX(4px); }
   .pulso-media { order: -1; }
 }
 @media (max-width: 520px) { .pulso-feats { grid-template-columns: 1fr; } .pulso-media { padding: 0 0 1.75rem 1.5rem; } }
+/* Enjambre: negro neutro e índigo de su logo; sin celular, la ventana ocupa toda la columna */
+.pulso.enjambre {
+  --p-blue: #4f47e3; --p-fg: #ededed; --p-text: #b8b8b8; --p-soft: #b8b8b8; --p-kicker: #a9a5ff;
+  --p-check: var(--p-blue); --p-btn-hover: #5b54e6; --p-glow: rgba(79, 71, 227, 0.8);
+  background: radial-gradient(60% 80% at 100% 0%, rgba(79, 71, 227, 0.22), transparent 60%), linear-gradient(140deg, #1a1a1a 0%, #0f0f0f 60%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+}
+.enjambre .pulso-media { padding: 0; }
+/* Carrusel: sin JavaScript las tarjetas quedan una debajo de otra; con él (.is-ready) se desplazan en horizontal */
+.carousel-track { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.carousel.is-ready .carousel-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2.5rem; margin-bottom: -2.5rem; }
+.carousel.is-ready .carousel-track > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+.carousel-controls:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.carousel-markers { display: flex; gap: 0.25rem; margin-right: auto; }
+.carousel-markers button { min-height: 40px; padding: 0 0.75rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 500 0.9rem var(--font-display); cursor: pointer; }
+.carousel-markers button[aria-current="true"] { color: var(--text); border-bottom-color: currentColor; }
+.carousel-controls .icon-btn[hidden] { display: none; }
+.carousel-controls .i-play, .carousel-controls [data-paused] .i-pause { display: none; }
+.carousel-controls [data-paused] .i-play { display: block; }
+.carousel-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* En la barra de escritorio, «Productos» solo cabe desde 1200 px; en pantallas menores queda en el menú móvil y el pie. */
 @media (max-width: 1199px) { .nav .nav-wide { display: none; } }
 .section-lead a { color: var(--text); border-bottom: 1px solid var(--line-strong); }
