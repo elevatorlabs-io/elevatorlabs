@@ -5,8 +5,8 @@ import { canonicalFor, normalizePath } from './seo.service';
 describe('PAGE_META', () => {
   const entries = Object.entries(PAGE_META);
 
-  it('cubre las 12 rutas del sitio', () => {
-    expect(entries).toHaveLength(12);
+  it('cubre las 14 rutas del sitio', () => {
+    expect(entries).toHaveLength(14);
   });
 
   it('cada ruta tiene título y descripción únicos', () => {

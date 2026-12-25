@@ -29,5 +29,17 @@ export const LEGAL_TITLES: Readonly<Record<string, Readonly<Record<string, strin
     "en": "Talai Terms of Service · Elevator Labs",
     "pt": "Termos de serviço do Talai · Elevator Labs",
     "fr": "Conditions d’utilisation de Talai · Elevator Labs"
+  },
+  "/enjambre/privacy-policy": {
+    "es": "Política de tratamiento de datos de Enjambre · Elevator Labs",
+    "en": "Enjambre Personal Data Processing Policy · Elevator Labs",
+    "pt": "Política de tratamento de dados pessoais do Enjambre · Elevator Labs",
+    "fr": "Politique de traitement des données personnelles d’Enjambre · Elevator Labs"
+  },
+  "/enjambre/terms-of-service": {
+    "es": "Términos de servicio de Enjambre · Elevator Labs",
+    "en": "Enjambre Terms of Service · Elevator Labs",
+    "pt": "Termos de serviço do Enjambre · Elevator Labs",
+    "fr": "Conditions d’utilisation d’Enjambre · Elevator Labs"
   }
 };

@@ -80,6 +80,16 @@ source = "/talai/terms-of-service.html"
 destination = "/talai/terms-of-service"
 kind = 301
 
+[[advanced.redirects]]
+source = "/enjambre/privacy-policy.html"
+destination = "/enjambre/privacy-policy"
+kind = 301
+
+[[advanced.redirects]]
+source = "/enjambre/terms-of-service.html"
+destination = "/enjambre/terms-of-service"
+kind = 301
+
 [[advanced.headers]]
 source = "/**"
 [advanced.headers.headers]

@@ -9,6 +9,8 @@ export const routes: Routes = [
   { path: 'pulso/terms-of-service', loadComponent: () => import('./pages/legal/pulso-terms-of-service/pulso-terms-of-service').then((m) => m.PulsoTermsOfService) },
   { path: 'talai/privacy-policy', loadComponent: () => import('./pages/legal/talai-privacy-policy/talai-privacy-policy').then((m) => m.TalaiPrivacyPolicy) },
   { path: 'talai/terms-of-service', loadComponent: () => import('./pages/legal/talai-terms-of-service/talai-terms-of-service').then((m) => m.TalaiTermsOfService) },
+  { path: 'enjambre/privacy-policy', loadComponent: () => import('./pages/legal/enjambre-privacy-policy/enjambre-privacy-policy').then((m) => m.EnjambrePrivacyPolicy) },
+  { path: 'enjambre/terms-of-service', loadComponent: () => import('./pages/legal/enjambre-terms-of-service/enjambre-terms-of-service').then((m) => m.EnjambreTermsOfService) },
   {
     path: '',
     component: SiteLayout,

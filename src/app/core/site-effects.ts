@@ -164,6 +164,7 @@ export class SiteEffects {
 
     this.initForm(signal);
     this.initFaq(signal);
+    this.initCarousel(signal);
   }
 
   /** Formulario de contacto (FormSubmit, endpoint /ajax/ en el action). */
@@ -240,6 +241,117 @@ export class SiteEffects {
         );
       });
     });
+  }
+
+  /**
+   * Carrusel de productos: desplazamiento nativo con scroll-snap y, encima, controles y avance automático.
+   * El avance se detiene con el cursor o el foco dentro y con la pestaña oculta; tras usarlo a mano queda
+   * en pausa hasta que se pida reanudarlo, y con movimiento reducido no existe.
+   */
+  private initCarousel(signal: AbortSignal): void {
+    const root = document.querySelector<HTMLElement>('[data-carousel]');
+    const track = root?.querySelector<HTMLElement>('.carousel-track');
+    const controls = root?.querySelector<HTMLElement>('.carousel-controls');
+    if (!root || !track || !controls) return;
+    const slides = [...track.children] as HTMLElement[];
+    const markers = [...controls.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const toggle = controls.querySelector<HTMLButtonElement>('[data-toggle]');
+    const status = root.querySelector<HTMLElement>('.carousel-status');
+    const calm = matchMedia(REDUCED).matches;
+    let index = 0;
+    let target: number | null = null;
+    let stopped = false;
+    let hover = false;
+    let focus = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const offset = (i: number): number => slides[i].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
+    const schedule = (): void => {
+      clearTimeout(timer);
+      if (calm || stopped || hover || focus || document.hidden) return;
+      timer = setTimeout(() => {
+        go((index + 1) % slides.length);
+        schedule();
+      }, 7000);
+    };
+    const setStopped = (value: boolean): void => {
+      stopped = value;
+      toggle?.toggleAttribute('data-paused', value);
+      toggle?.setAttribute('aria-label', value ? 'Reanudar el avance automático' : 'Pausar el avance automático');
+      schedule();
+    };
+    const show = (i: number): void => {
+      index = i;
+      slides.forEach((slide, n) => (slide.inert = n !== i));
+      markers.forEach((m, n) => (n === i ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current')));
+    };
+    const go = (i: number): void => {
+      target = i;
+      show(i);
+      track.scrollTo({ left: offset(i), behavior: calm ? 'auto' : 'smooth' });
+    };
+    const manual = (i: number): void => {
+      setStopped(true);
+      if (status) status.textContent = `${markers[i].textContent}, ${i + 1} de ${slides.length}`;
+    };
+
+    root.classList.add('is-ready');
+    controls.hidden = false;
+    if (toggle) toggle.hidden = calm;
+    track.scrollLeft = 0;
+    show(0);
+
+    controls.addEventListener(
+      'click',
+      (e) => {
+        const button = (e.target as Element).closest('button');
+        if (!button) return;
+        if (button === toggle) {
+          setStopped(!stopped);
+          return;
+        }
+        const i = button.dataset['go'] !== undefined ? Number(button.dataset['go']) : (index + Number(button.dataset['step']) + slides.length) % slides.length;
+        go(i);
+        manual(i);
+      },
+      { signal },
+    );
+    // Un desplazamiento que no pidió el carrusel es del visitante (dedo, rueda o teclado)
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (target !== null) {
+          if (Math.abs(track.scrollLeft - offset(target)) < 2) target = null;
+          return;
+        }
+        const nearest = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / offset(1))));
+        if (nearest === index) return;
+        show(nearest);
+        manual(nearest);
+      },
+      { passive: true, signal },
+    );
+    for (const type of ['pointerdown', 'touchstart']) {
+      track.addEventListener(type, () => (target = null), { passive: true, signal });
+    }
+    // La rueda vertical desplaza la página, no el carrusel
+    track.addEventListener('wheel', (e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && (target = null), { passive: true, signal });
+    track.addEventListener('scrollend', () => (target = null), { signal });
+
+    root.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ((hover = true), schedule()), { signal });
+    root.addEventListener('pointerleave', () => ((hover = false), schedule()), { signal });
+    root.addEventListener('focusin', () => ((focus = true), schedule()), { signal });
+    root.addEventListener(
+      'focusout',
+      (e) => {
+        focus = root.contains(e.relatedTarget as Node | null);
+        schedule();
+      },
+      { signal },
+    );
+    document.addEventListener('visibilitychange', schedule, { signal });
+    signal.addEventListener('abort', () => clearTimeout(timer));
+    schedule();
   }
 
   destroyPage(): void {
